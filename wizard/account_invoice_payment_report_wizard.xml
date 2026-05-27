@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_account_invoice_payment_report_wizard"
+        model="ir.ui.view">
+        <field name="name">account.invoice.payment.report.wizard.form</field>
+        <field name="model">account.invoice.payment.report.wizard</field>
+        <field name="arch"
+            type="xml">
+            <form string="Reporte de Pagos en Facturas">
+                <field name="generated_xlsx_file"
+                    invisible="1"/>
+                <group>
+                    <field name="date_end"
+                        widget="daterange"
+                        options="{'start_date_field': 'date_start'}"
+                        string="Rango de fechas"/>
+                    <field name="date_start"
+                        invisible="1"/>
+
+                    <field name="invoice_payment_method_ids"
+                        widget="many2many_tags"
+                        placeholder="Deja vacío para todas las formas de pago"/>
+                </group>
+                <p class="o_form_label oe_bold mt-2 pt-2 border-top border-2">Si no especifica un rango de fechas, el reporte se generará utilizando todos los datos disponibles hasta la fecha actual, y la misma lógica aplicará para la forma de pago.</p>
+                <footer>
+                    <button name="action_generate_xlsx_report"
+                        type="object"
+                        string="Descargar XLSX"
+                        class="btn-primary" />
+                    <button string="Cancelar"
+                        class="btn-secondary"
+                        special="cancel" />
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_account_invoice_payment_report_wizard"
+        model="ir.actions.act_window">
+        <field name="name">Reporte de Pagos en Facturas</field>
+        <field name="res_model">account.invoice.payment.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+    <menuitem id="menu_account_invoice_payment_report_wizard"
+        name="Reporte de Pagos en Facturas"
+        action="action_account_invoice_payment_report_wizard"
+        parent="account.menu_finance_reports"
+        sequence="50" />
+</odoo>
